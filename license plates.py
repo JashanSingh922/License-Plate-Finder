@@ -1,7 +1,10 @@
 import cv2
 import numpy as np
+import os
 
-cap = cv2.VideoCapture(r"C:\Users\jasha\Videos\Cars.mp4")
+folder = os.path.dirname(os.path.abspath(__file__))
+video_path = os.path.join(folder, "car.mp4")
+cap = cv2.VideoCapture(video_path)
 
 CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 CHAR_SiZE = (20, 20)
