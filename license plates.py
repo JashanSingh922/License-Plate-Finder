@@ -1,10 +1,7 @@
 import cv2
 import numpy as np
-import os
 
-folder = os.path.dirname(os.path.abspath(__file__))
-video_path = os.path.join(folder, "car.mp4")
-cap = cv2.VideoCapture(video_path)
+cap = cv2.VideoCapture() #have to add your own directory
 
 CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 CHAR_SiZE = (20, 20)
@@ -84,13 +81,7 @@ while True:
                     cv2.rectangle(plate_view, (cx, cy), (cx + cw, cy + ch), (0, 255, 0), 2)
 
                 print("detected characters:", len(boxes))
-                cv2.imshow("plate", plate_view)
-                cv2.imshow("thresh", thresh)
 
-    cv2.imshow("Video", frame)
-    cv2.imshow("grey", grey)
-    cv2.imshow("blurred", blurred)
-    cv2.imshow("edge", edge)
     cv2.imshow("contours", output)
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
